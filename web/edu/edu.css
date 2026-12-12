@@ -22,3 +22,28 @@ html.edu-yard-full #yard-help { display: none !important; }
 html.edu-yard-full .yard-bar { opacity: .3; transition: opacity .2s; }
 html.edu-yard-full .yard-bar:hover, html.edu-yard-full .yard-bar:focus-within { opacity: 1; }
 html.edu-yard-full header.topbar { display: none !important; }
+
+/* Botón de pantalla completa flotando en la esquina superior derecha del mapa. */
+#yard-stage .edu-fs-float {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 10px;
+  background: rgba(12, 15, 22, .72);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, .18);
+  color: #fff;
+  cursor: pointer;
+  opacity: .8;
+  transition: opacity .15s, transform .15s;
+}
+#yard-stage .edu-fs-float:hover, #yard-stage .edu-fs-float:focus-visible { opacity: 1; transform: scale(1.06); }
+#yard-stage .edu-fs-float svg { width: 20px; height: 20px; }
+.yard-heading-side { margin-right: 46px; }

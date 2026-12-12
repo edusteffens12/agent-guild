@@ -1,9 +1,9 @@
 // Cambios de Edu (fork): pantalla completa para el Yard.
-// Se activa con el botón en los controles del mapa o con la tecla F; Esc o F de nuevo para salir.
+// Se activa con el botón en la esquina superior derecha del mapa o con la tecla F; Esc o F de nuevo para salir.
 // El mapa siempre pasa a ocupar toda la ventana, y además se pide pantalla completa al navegador
 // (si el navegador no la da, queda igual ocupando toda la ventana).
 const stage = document.getElementById('yard-stage');
-const camera = document.querySelector('.yard-camera');
+const camera = stage; // el botón va flotando en la esquina del mapa
 
 if (stage && camera) {
   const icon = {
@@ -50,5 +50,6 @@ if (stage && camera) {
     toggle();
   });
   paint();
-  camera.append(btn);
+  btn.classList.add("edu-fs-float");
+  stage.append(btn);
 }
