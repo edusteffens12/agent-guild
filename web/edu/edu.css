@@ -1,0 +1,24 @@
+/* Cambios de Edu (fork). Se carga al final para ganarle al resto. */
+
+/* Sin anuncios en el Yard ("Install now", "Play now"). */
+.yard-play { display: none !important; }
+
+/* Pantalla completa del mapa: el escenario tapa toda la ventana. */
+#yard-fullscreen svg { display: block; }
+html.edu-yard-full, html.edu-yard-full body { overflow: hidden !important; }
+html.edu-yard-full #yard-stage {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  z-index: 2147483000 !important;
+  background: var(--bg, #0b0d12);
+}
+html.edu-yard-full #yard-help { display: none !important; }
+html.edu-yard-full .yard-bar { opacity: .3; transition: opacity .2s; }
+html.edu-yard-full .yard-bar:hover, html.edu-yard-full .yard-bar:focus-within { opacity: 1; }
+html.edu-yard-full header.topbar { display: none !important; }
