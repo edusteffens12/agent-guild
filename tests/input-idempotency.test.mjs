@@ -190,7 +190,8 @@ test('MCP refuses keyed input on an old manager and preserves unkeyed sending', 
   assert.equal(outcome(await send_input({ ...args, idempotency_key: 'old-instance:request' })).code, 'unsupported');
   assert.deepEqual(sent, []);
   assert.deepEqual(outcome(await send_input(args)), { sent: true });
-  assert.deepEqual(sent, [{ type: 'input', data: 'work\r' }]);
+  // edu: el texto y el Enter van en dos envíos separados.
+  assert.deepEqual(sent, [{ type: 'input', data: 'work' }, { type: 'input', data: '\r' }]);
 });
 
 test('concurrent WebSocket and MCP retries share receipts through exit and session replacement', async (t) => {

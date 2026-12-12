@@ -287,6 +287,9 @@ function screenText({ data, cols, rows }, redact) {
 
 const text = (value) => ({ content: [{ type: 'text', text: typeof value === 'string' ? value : JSON.stringify(value, null, 2) }] });
 
+// edu: pausa entre el texto y el Enter de send_input.
+const SUBMIT_DELAY_MS = 400;
+
 export function createToolHandlers(client, { allowInput = false } = {}) {
   const handlers = {
     async guild_status() {
@@ -399,7 +402,12 @@ export function createToolHandlers(client, { allowInput = false } = {}) {
       }
       await client.withTerminal(checkId(id), (ws, snapshot) => new Promise((resolve, reject) => {
         if (snapshot.session?.status !== 'running') throw new ToolError(`Session "${id}" has exited, so nothing was typed. start_session starts a new one.`);
-        ws.send(JSON.stringify({ type: 'input', data: typed + (submit ? '\r' : '') }), (err) => (err ? reject(new ToolError('The terminal closed before the text was sent.')) : resolve()));
+        ws.send(JSON.stringify({ type: 'input', data: typed }), (err) => {
+          if (err) return reject(new ToolError('The terminal closed before the text was sent.'));
+          if (!submit) return resolve();
+          // edu: el Enter va aparte, si no las apps de terminal lo toman como texto pegado y no envían.
+          setTimeout(() => ws.send(JSON.stringify({ type: 'input', data: '\r' }), (err2) => (err2 ? reject(new ToolError('The terminal closed before Enter was sent.')) : setTimeout(resolve, 150))), SUBMIT_DELAY_MS);
+        });
       }));
       return text({ sent: true });
     };
